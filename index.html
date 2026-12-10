@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olympiad & TMUA Math Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- KaTeX para renderizar fórmulas matemáticas -->
+
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Olympiad &amp; TMUA Math Trainer</h1>
+      <p>Práctica por temas, teoría esencial y simulacros cronometrados (OME · Concurso de Primavera · TMUA)</p>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="container tabs-container">
+      <button class="tab-btn active" data-tab="practice">Práctica por Temas</button>
+      <button class="tab-btn" data-tab="mock">Simulacro Cronometrado</button>
+      <button class="tab-btn" data-tab="theory">Teoría Esencial</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: PRÁCTICA POR TEMAS -->
+    <section id="tab-practice" class="tab-panel active">
+      <div class="filters-card">
+        <div class="filter-group">
+          <label for="filter-competition">Competición</label>
+          <select id="filter-competition">
+            <option value="all">Todas las competiciones</option>
+            <option value="OME">OME (Olimpiada Matemática)</option>
+            <option value="Concurso de Primavera">Concurso de Primavera</option>
+            <option value="TMUA">TMUA</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-topic">Tema</label>
+          <select id="filter-topic">
+            <option value="all">Todos los temas</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-year">Año</label>
+          <select id="filter-year">
+            <option value="all">Todos los años</option>
+          </select>
+        </div>
+
+                <div class="filter-group">
+          <label for="filter-competition">Competición</label>
+          <select id="filter-competition">
+            <option value="all">Todas</option>
+            <option value="OME">OME</option>
+            <option value="Concurso de Primavera">Concurso de Primavera</option>
+            <option value="TMUA">TMUA</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-topic">Tema</label>
+          <select id="filter-topic">
+            <option value="all">Todos</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-year">Año</label>
+          <select id="filter-year">
+            <option value="all">Todos</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-difficulty">Dificultad</label>
+          <select id="filter-difficulty">
+            <option value="all">Todas</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Medio">Medio</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </div>
+
+        <button id="btn-reset-filters" class="btn-link">Quitar filtros</button>
+      </div>
+
+      <div class="status-bar">
+        <span id="problem-counter">Problema 0 de 0</span>
+        <span id="solved-counter">Resueltos 0 de 0 con estos filtros</span>
+      </div>
+
+      <div id="problem-card" class="problem-card">
+        <div class="badges-row">
+          <span id="badge-competition" class="badge badge-comp">OME</span>
+          <span id="badge-topic" class="badge badge-topic">Álgebra</span>
+          <span id="badge-year" class="badge badge-year">2025</span>
+          <span id="badge-difficulty" class="badge badge-diff">Fácil</span>
+        </div>
+
+        <div id="problem-question" class="problem-question"></div>
+
+        <div class="answer-row">
+          <input type="text" id="answer-input" placeholder="Tu respuesta (p. ej. 42 o 3/4)" />
+          <button id="btn-check" class="btn-primary">Comprobar</button>
+        </div>
+
+        <div id="feedback-box" class="feedback-box hidden"></div>
+
+        <div class="helpers-row">
+          <button id="btn-hint" class="btn-link">Ver pista</button>
+          <button id="btn-solution" class="btn-link">Ver solución</button>
+        </div>
+
+        <div id="hint-box" class="helper-box hint-box hidden"></div>
+        <div id="solution-box" class="helper-box solution-box hidden"></div>
+
+        <div class="nav-row">
+          <button id="btn-prev" class="btn-secondary">← Anterior</button>
+          <button id="btn-next" class="btn-secondary">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SIMULACRO CRONOMETRADO -->
+    <section id="tab-mock" class="tab-panel">
+      <div id="mock-setup" class="card">
+        <h2>Configurar Simulacro Cronometrado</h2>
+        <p>Elige la competición para generar un examen aleatorio con su formato y tiempo oficial.</p>
+
+        <div class="mock-options">
+          <div class="filter-group">
+            <label for="mock-competition">Competición</label>
+            <select id="mock-competition">
+              <option value="OME">OME Fase 0 (10 problemas · 90 min)</option>
+              <option value="Concurso de Primavera">Concurso de Primavera (15 problemas · 90 min)</option>
+              <option value="TMUA">TMUA Paper 1/2 (10 problemas · 75 min)</option>
+              <option value="all">Mixto — Todas las competiciones (10 problemas · 90 min)</option>
+            </select>
+          </div>
+          <button id="btn-start-mock" class="btn-primary">Empezar Simulacro</button>
+        </div>
+      </div>
+
+      <div id="mock-active" class="hidden">
+        <div class="mock-header card">
+          <div>
+            <strong id="mock-title">Simulacro OME</strong>
+            <span id="mock-progress-text"> · 10 problemas</span>
+          </div>
+          <div class="timer-pill">Tiempo restante: <span id="mock-timer">90:00</span></div>
+          <button id="btn-submit-mock" class="btn-primary">Entregar Simulacro</button>
+        </div>
+        <div id="mock-questions-list"></div>
+      </div>
+
+      <div id="mock-results" class="card hidden"></div>
+    </section>
+
+    <!-- TAB 3: TEORÍA ESENCIAL -->
+    <section id="tab-theory" class="tab-panel">
+      <div class="card">
+        <h2>Teoría Esencial para OME, Concurso de Primavera y TMUA</h2>
+        <p>Resumen de herramientas, teoremas y trucos clave que aparecen repetidamente en competiciones matemáticas.</p>
+        <div class="theory-filter-row">
+          <button class="theory-chip active" data-theory="all">Todos</button>
+          <button class="theory-chip" data-theory="Teoría de Números">Teoría de Números</button>
+          <button class="theory-chip" data-theory="Álgebra">Álgebra</button>
+          <button class="theory-chip" data-theory="Geometría">Geometría</button>
+          <button class="theory-chip" data-theory="Combinatoria">Combinatoria</button>
+          <button class="theory-chip" data-theory="Lógica y TMUA">Lógica y TMUA</button>
+        </div>
+      </div>
+      <div id="theory-list" class="theory-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Desarrollado por <strong>Jialin Zheng</strong> · <strong>Club de Matemáticas Mirabal</strong>
+      </p>
+      <p class="footer-credit">
+        Enunciados oficiales de la <strong>Real Sociedad Matemática Española (RSME)</strong>, <strong>Concurso de Primavera (UCM)</strong> y <strong>TMUA</strong>. Proyecto educativo sin ánimo de lucro.
+      </p>
+    </div>
+  </footer>
+
+  <script src="problems.js"></script>
+  <script src="theory.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+<select id="filter-competition">
+  <option value="all">Todas (OME · Primavera · TMUA)</option>
+  <option value="OME">OME</option>
+  <option value="Concurso de Primavera">Concurso de Primavera</option>
+  <option value="TMUA">TMUA</option>
+</select>
